@@ -1,0 +1,673 @@
+#!name=Google & AI 全家桶分流 (Complete)
+#!desc=适用于 iOS Loon 的 Google 与海外 AI 服务完整分流规则；默认策略为内置 PROXY，可按需全局替换为自定义策略组。
+
+# ============================================================
+# 使用说明
+# 1. 作为 Loon 插件使用：保存为 .plugin 文件，在 Loon -> 插件 -> 添加本地插件（或托管后远程安装）并启用。
+# 2. 也可直接把 [Rule] 下的所有规则粘贴到 Loon 配置的 [Rule] 段最前面（保留你自己的 FINAL 在最后）。
+# 3. 策略名默认全部为 Loon 内置 PROXY。若使用自定义策略组：
+#    - 全部走一个组：把 PROXY 全局替换为你的策略组名（如 Proxy / 节点选择）。
+#    - 拆分 Google 与 AI：把“一、Google AI 专项”改为 AI 组，其余 Google 保持 Google/Proxy 组；
+#      下方各 AI 段落改为 AI 组。
+# 4. 本文件是纯分流规则，不含 FINAL / Rewrite / MITM / Script，不会修改请求内容。
+# 5. 域名规则全部排在 IP 规则之前；IP 规则均带 no-resolve，避免触发 DNS 解析。
+# 6. Google 官方 IP 段（可自行订阅更新）：
+#    https://www.gstatic.com/ipranges/goog.json
+#    https://www.gstatic.com/ipranges/cloud.json
+# 7. Google 各国域名使用少量显式条目 + 末尾关键字兜底，确保 google.co.jp / google.com.hk 等不遗漏。
+# ============================================================
+
+[Rule]
+
+# ============================================================
+# 一、Google AI / Gemini / DeepMind 专项（放最前，便于单独指向 AI 策略组）
+# ============================================================
+DOMAIN-SUFFIX,gemini.google.com,PROXY
+DOMAIN-SUFFIX,gemini.google,PROXY
+DOMAIN-SUFFIX,bard.google.com,PROXY
+DOMAIN-SUFFIX,aistudio.google.com,PROXY
+DOMAIN-SUFFIX,makersuite.google.com,PROXY
+DOMAIN-SUFFIX,ai.google.dev,PROXY
+DOMAIN-SUFFIX,generativelanguage.googleapis.com,PROXY
+DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com,PROXY
+DOMAIN-SUFFIX,aisandbox-pa.googleapis.com,PROXY
+DOMAIN-SUFFIX,aiplatform.googleapis.com,PROXY
+DOMAIN-SUFFIX,cloudcode-pa.googleapis.com,PROXY
+DOMAIN-SUFFIX,antigravity.google,PROXY
+DOMAIN-SUFFIX,jules.google,PROXY
+DOMAIN-SUFFIX,jules.google.com,PROXY
+DOMAIN-SUFFIX,firebase.studio,PROXY
+DOMAIN-SUFFIX,stitch.withgoogle.com,PROXY
+DOMAIN-SUFFIX,notebooklm.google.com,PROXY
+DOMAIN-SUFFIX,notebooklm.google,PROXY
+DOMAIN-SUFFIX,notebooklm.googleusercontent.com,PROXY
+DOMAIN-SUFFIX,labs.google,PROXY
+DOMAIN-SUFFIX,deepmind.com,PROXY
+DOMAIN-SUFFIX,deepmind.google,PROXY
+DOMAIN-SUFFIX,ai.google,PROXY
+DOMAIN-SUFFIX,google.ai,PROXY
+DOMAIN-SUFFIX,research.google,PROXY
+DOMAIN-SUFFIX,colab.research.google.com,PROXY
+DOMAIN-SUFFIX,colab.research.googleusercontent.com,PROXY
+DOMAIN-SUFFIX,kaggle.com,PROXY
+DOMAIN-SUFFIX,kaggleusercontent.com,PROXY
+
+# ============================================================
+# 二、Google 核心域名与基础服务
+# ============================================================
+DOMAIN-SUFFIX,google.com,PROXY
+DOMAIN-SUFFIX,googleapis.com,PROXY
+DOMAIN-SUFFIX,gstatic.com,PROXY
+DOMAIN-SUFFIX,googleusercontent.com,PROXY
+DOMAIN-SUFFIX,googlevideo.com,PROXY
+DOMAIN-SUFFIX,ggpht.com,PROXY
+DOMAIN-SUFFIX,gvt1.com,PROXY
+DOMAIN-SUFFIX,gvt2.com,PROXY
+DOMAIN-SUFFIX,googlesource.com,PROXY
+DOMAIN-SUFFIX,googleblog.com,PROXY
+DOMAIN-SUFFIX,blog.google,PROXY
+DOMAIN-SUFFIX,google.dev,PROXY
+DOMAIN-SUFFIX,google.org,PROXY
+DOMAIN-SUFFIX,withgoogle.com,PROXY
+DOMAIN-SUFFIX,goo.gl,PROXY
+DOMAIN-SUFFIX,g.co,PROXY
+DOMAIN-SUFFIX,recaptcha.net,PROXY
+DOMAIN-SUFFIX,translate.goog,PROXY
+
+# Google 广告 / 统计（如另有去广告 REJECT 规则，可把这几条移到去广告规则之前/之后按需调整）
+DOMAIN-SUFFIX,googleadservices.com,PROXY
+DOMAIN-SUFFIX,googlesyndication.com,PROXY
+DOMAIN-SUFFIX,google-analytics.com,PROXY
+DOMAIN-SUFFIX,googletagmanager.com,PROXY
+DOMAIN-SUFFIX,googletagservices.com,PROXY
+DOMAIN-SUFFIX,doubleclick.net,PROXY
+
+# Google Workspace / Gmail / 账号（均被 google.com 后缀覆盖，显式列出便于查阅）
+DOMAIN-SUFFIX,mail.google.com,PROXY
+DOMAIN-SUFFIX,accounts.google.com,PROXY
+DOMAIN-SUFFIX,drive.google.com,PROXY
+DOMAIN-SUFFIX,docs.google.com,PROXY
+DOMAIN-SUFFIX,sheets.google.com,PROXY
+DOMAIN-SUFFIX,slides.google.com,PROXY
+DOMAIN-SUFFIX,forms.google.com,PROXY
+DOMAIN-SUFFIX,keep.google.com,PROXY
+DOMAIN-SUFFIX,calendar.google.com,PROXY
+DOMAIN-SUFFIX,contacts.google.com,PROXY
+DOMAIN-SUFFIX,meet.google.com,PROXY
+DOMAIN-SUFFIX,chat.google.com,PROXY
+DOMAIN-SUFFIX,voice.google.com,PROXY
+DOMAIN-SUFFIX,fi.google.com,PROXY
+DOMAIN-SUFFIX,translate.google.com,PROXY
+DOMAIN-SUFFIX,maps.google.com,PROXY
+DOMAIN-SUFFIX,photos.google.com,PROXY
+DOMAIN-SUFFIX,play.google.com,PROXY
+DOMAIN-SUFFIX,scholar.google.com,PROXY
+DOMAIN-SUFFIX,news.google.com,PROXY
+DOMAIN-SUFFIX,books.google.com,PROXY
+DOMAIN-SUFFIX,earth.google.com,PROXY
+DOMAIN-SUFFIX,gmail.com,PROXY
+DOMAIN-SUFFIX,googlemail.com,PROXY
+
+# Google 开发者生态
+DOMAIN-SUFFIX,golang.org,PROXY
+DOMAIN-SUFFIX,go.dev,PROXY
+DOMAIN-SUFFIX,tensorflow.org,PROXY
+DOMAIN-SUFFIX,keras.io,PROXY
+DOMAIN-SUFFIX,flutter.dev,PROXY
+DOMAIN-SUFFIX,dart.dev,PROXY
+DOMAIN-SUFFIX,pub.dev,PROXY
+DOMAIN-SUFFIX,chromium.org,PROXY
+DOMAIN-SUFFIX,web.dev,PROXY
+
+# Android / Google Play / Chrome 更新
+DOMAIN-SUFFIX,android.com,PROXY
+DOMAIN-SUFFIX,play.googleapis.com,PROXY
+DOMAIN-SUFFIX,android.clients.google.com,PROXY
+DOMAIN-SUFFIX,mtalk.google.com,PROXY
+DOMAIN-SUFFIX,connectivitycheck.gstatic.com,PROXY
+
+# YouTube 全家桶
+DOMAIN-SUFFIX,youtube.com,PROXY
+DOMAIN-SUFFIX,youtu.be,PROXY
+DOMAIN-SUFFIX,yt.be,PROXY
+DOMAIN-SUFFIX,ytimg.com,PROXY
+DOMAIN-SUFFIX,youtube-nocookie.com,PROXY
+DOMAIN-SUFFIX,youtubekids.com,PROXY
+DOMAIN-SUFFIX,youtubei.googleapis.com,PROXY
+DOMAIN-SUFFIX,youtube.googleapis.com,PROXY
+
+# Firebase / Google Cloud 常见服务域名
+DOMAIN-SUFFIX,firebaseio.com,PROXY
+DOMAIN-SUFFIX,firebasedatabase.app,PROXY
+DOMAIN-SUFFIX,firebaseapp.com,PROXY
+DOMAIN-SUFFIX,web.app,PROXY
+DOMAIN-SUFFIX,cloudfunctions.net,PROXY
+DOMAIN-SUFFIX,appspot.com,PROXY
+DOMAIN-SUFFIX,gcr.io,PROXY
+DOMAIN-SUFFIX,pkg.dev,PROXY
+DOMAIN-SUFFIX,run.app,PROXY
+
+# Blogger / Blogspot
+DOMAIN-SUFFIX,blogger.com,PROXY
+DOMAIN-SUFFIX,blogspot.com,PROXY
+DOMAIN-SUFFIX,blogspot.hk,PROXY
+DOMAIN-SUFFIX,blogspot.tw,PROXY
+DOMAIN-SUFFIX,blogspot.jp,PROXY
+DOMAIN-SUFFIX,blogspot.co.uk,PROXY
+DOMAIN-SUFFIX,blogspot.com.au,PROXY
+DOMAIN-SUFFIX,blogspot.ca,PROXY
+DOMAIN-SUFFIX,blogspot.de,PROXY
+DOMAIN-SUFFIX,blogspot.fr,PROXY
+DOMAIN-SUFFIX,blogspot.in,PROXY
+DOMAIN-SUFFIX,blogspot.se,PROXY
+DOMAIN-SUFFIX,blogspot.nl,PROXY
+DOMAIN-SUFFIX,blogspot.com.br,PROXY
+DOMAIN-SUFFIX,blogspot.mx,PROXY
+DOMAIN-SUFFIX,blogspot.com.co,PROXY
+DOMAIN-SUFFIX,blogspot.com.ar,PROXY
+DOMAIN-SUFFIX,blogspot.kr,PROXY
+DOMAIN-SUFFIX,blogspot.sg,PROXY
+DOMAIN-SUFFIX,blogspot.my,PROXY
+DOMAIN-SUFFIX,blogspot.co.id,PROXY
+DOMAIN-SUFFIX,blogspot.co.th,PROXY
+DOMAIN-SUFFIX,blogspot.vn,PROXY
+DOMAIN-SUFFIX,blogspot.com.tr,PROXY
+DOMAIN-SUFFIX,blogspot.ru,PROXY
+DOMAIN-SUFFIX,blogspot.pl,PROXY
+DOMAIN-SUFFIX,blogspot.it,PROXY
+DOMAIN-SUFFIX,blogspot.es,PROXY
+DOMAIN-SUFFIX,blogspot.pt,PROXY
+DOMAIN-SUFFIX,blogspot.ch,PROXY
+DOMAIN-SUFFIX,blogspot.be,PROXY
+DOMAIN-SUFFIX,blogspot.at,PROXY
+DOMAIN-SUFFIX,blogspot.ie,PROXY
+DOMAIN-SUFFIX,blogspot.dk,PROXY
+DOMAIN-SUFFIX,blogspot.no,PROXY
+DOMAIN-SUFFIX,blogspot.fi,PROXY
+DOMAIN-SUFFIX,blogspot.ro,PROXY
+DOMAIN-SUFFIX,blogspot.hu,PROXY
+DOMAIN-SUFFIX,blogspot.cz,PROXY
+DOMAIN-SUFFIX,blogspot.sk,PROXY
+DOMAIN-SUFFIX,blogspot.bg,PROXY
+DOMAIN-SUFFIX,blogspot.rs,PROXY
+DOMAIN-SUFFIX,blogspot.hr,PROXY
+DOMAIN-SUFFIX,blogspot.si,PROXY
+DOMAIN-SUFFIX,blogspot.lt,PROXY
+DOMAIN-SUFFIX,blogspot.lv,PROXY
+DOMAIN-SUFFIX,blogspot.ee,PROXY
+DOMAIN-SUFFIX,blogspot.com.ua,PROXY
+DOMAIN-SUFFIX,blogspot.co.za,PROXY
+DOMAIN-SUFFIX,blogspot.co.il,PROXY
+DOMAIN-SUFFIX,blogspot.ae,PROXY
+DOMAIN-SUFFIX,blogspot.com.sa,PROXY
+DOMAIN-SUFFIX,blogspot.com.eg,PROXY
+DOMAIN-SUFFIX,blogspot.com.ng,PROXY
+DOMAIN-SUFFIX,blogspot.co.ke,PROXY
+DOMAIN-SUFFIX,blogspot.com.pk,PROXY
+DOMAIN-SUFFIX,blogspot.com.bd,PROXY
+DOMAIN-SUFFIX,blogspot.lk,PROXY
+DOMAIN-SUFFIX,blogspot.com.np,PROXY
+
+# Google 各国/地区域名
+DOMAIN-SUFFIX,google.com.hk,PROXY
+DOMAIN-SUFFIX,google.com.tw,PROXY
+DOMAIN-SUFFIX,google.com.sg,PROXY
+DOMAIN-SUFFIX,google.com.my,PROXY
+DOMAIN-SUFFIX,google.com.ph,PROXY
+DOMAIN-SUFFIX,google.com.vn,PROXY
+DOMAIN-SUFFIX,google.com.au,PROXY
+DOMAIN-SUFFIX,google.co.nz,PROXY
+DOMAIN-SUFFIX,google.co.jp,PROXY
+DOMAIN-SUFFIX,google.co.kr,PROXY
+DOMAIN-SUFFIX,google.co.uk,PROXY
+DOMAIN-SUFFIX,google.co.in,PROXY
+DOMAIN-SUFFIX,google.co.id,PROXY
+DOMAIN-SUFFIX,google.co.th,PROXY
+DOMAIN-SUFFIX,google.co.za,PROXY
+DOMAIN-SUFFIX,google.co.il,PROXY
+DOMAIN-SUFFIX,google.co.ke,PROXY
+DOMAIN-SUFFIX,google.ca,PROXY
+DOMAIN-SUFFIX,google.de,PROXY
+DOMAIN-SUFFIX,google.fr,PROXY
+DOMAIN-SUFFIX,google.it,PROXY
+DOMAIN-SUFFIX,google.es,PROXY
+DOMAIN-SUFFIX,google.nl,PROXY
+DOMAIN-SUFFIX,google.be,PROXY
+DOMAIN-SUFFIX,google.ch,PROXY
+DOMAIN-SUFFIX,google.at,PROXY
+DOMAIN-SUFFIX,google.se,PROXY
+DOMAIN-SUFFIX,google.no,PROXY
+DOMAIN-SUFFIX,google.dk,PROXY
+DOMAIN-SUFFIX,google.fi,PROXY
+DOMAIN-SUFFIX,google.ie,PROXY
+DOMAIN-SUFFIX,google.pt,PROXY
+DOMAIN-SUFFIX,google.pl,PROXY
+DOMAIN-SUFFIX,google.cz,PROXY
+DOMAIN-SUFFIX,google.ru,PROXY
+DOMAIN-SUFFIX,google.com.tr,PROXY
+DOMAIN-SUFFIX,google.com.mx,PROXY
+DOMAIN-SUFFIX,google.com.br,PROXY
+DOMAIN-SUFFIX,google.com.ar,PROXY
+DOMAIN-SUFFIX,google.cl,PROXY
+DOMAIN-SUFFIX,google.com.co,PROXY
+DOMAIN-SUFFIX,google.com.eg,PROXY
+DOMAIN-SUFFIX,google.com.sa,PROXY
+DOMAIN-SUFFIX,google.ae,PROXY
+DOMAIN-SUFFIX,google.com.ng,PROXY
+DOMAIN-SUFFIX,google.com.pk,PROXY
+DOMAIN-SUFFIX,google.com.bd,PROXY
+DOMAIN-SUFFIX,google.com.ua,PROXY
+DOMAIN-SUFFIX,google.com.ro,PROXY
+DOMAIN-SUFFIX,google.com.gr,PROXY
+DOMAIN-SUFFIX,google.hu,PROXY
+DOMAIN-SUFFIX,google.sk,PROXY
+DOMAIN-SUFFIX,google.si,PROXY
+DOMAIN-SUFFIX,google.hr,PROXY
+DOMAIN-SUFFIX,google.rs,PROXY
+DOMAIN-SUFFIX,google.lt,PROXY
+DOMAIN-SUFFIX,google.lv,PROXY
+DOMAIN-SUFFIX,google.ee,PROXY
+DOMAIN-SUFFIX,google.lu,PROXY
+DOMAIN-SUFFIX,google.is,PROXY
+DOMAIN-SUFFIX,google.com.mt,PROXY
+DOMAIN-SUFFIX,google.com.cy,PROXY
+DOMAIN-SUFFIX,google.bg,PROXY
+DOMAIN-SUFFIX,google.cat,PROXY
+DOMAIN-SUFFIX,google.cn,PROXY
+
+# 兜底：匹配所有未显式列出的 google.<国家域名>/子域名（如 google.co.ao 等）
+# 如担心极少数包含 "google." 的第三方域名被误判，可删除此行；显式列表已覆盖绝大部分常用地区。
+DOMAIN-KEYWORD,google.,PROXY
+# 兜底：Blogspot 其余国家/地区域名
+DOMAIN-KEYWORD,blogspot.,PROXY
+
+# ============================================================
+# 三、OpenAI / ChatGPT / Sora
+# ============================================================
+DOMAIN-SUFFIX,openai.com,PROXY
+DOMAIN-SUFFIX,openai.org,PROXY
+DOMAIN-SUFFIX,chatgpt.com,PROXY
+DOMAIN-SUFFIX,oaistatic.com,PROXY
+DOMAIN-SUFFIX,oaiusercontent.com,PROXY
+DOMAIN-SUFFIX,sora.com,PROXY
+# ChatGPT 实时语音 / 视频（LiveKit）；如担心影响其他 LiveKit 应用，可仅保留上面两条
+DOMAIN-SUFFIX,chatgpt.livekit.cloud,PROXY
+DOMAIN-SUFFIX,turn.livekit.cloud,PROXY
+DOMAIN-SUFFIX,livekit.cloud,PROXY
+
+# ============================================================
+# 四、Anthropic / Claude
+# ============================================================
+DOMAIN-SUFFIX,anthropic.com,PROXY
+DOMAIN-SUFFIX,claude.ai,PROXY
+DOMAIN-SUFFIX,claude.com,PROXY
+DOMAIN-SUFFIX,claudeusercontent.com,PROXY
+DOMAIN-SUFFIX,clau.de,PROXY
+
+# ============================================================
+# 五、xAI / Grok（含 X / Twitter 平台，Grok 集成于 X）
+# ============================================================
+DOMAIN-SUFFIX,x.ai,PROXY
+DOMAIN-SUFFIX,grok.com,PROXY
+DOMAIN-SUFFIX,x.com,PROXY
+DOMAIN-SUFFIX,twitter.com,PROXY
+DOMAIN-SUFFIX,twimg.com,PROXY
+DOMAIN-SUFFIX,t.co,PROXY
+
+# ============================================================
+# 六、Perplexity 及其他 AI 搜索
+# ============================================================
+DOMAIN-SUFFIX,perplexity.ai,PROXY
+DOMAIN-SUFFIX,pplx.ai,PROXY
+
+# ============================================================
+# 七、Microsoft Copilot / Bing / Azure OpenAI / Azure AI
+# ============================================================
+DOMAIN-SUFFIX,copilot.microsoft.com,PROXY
+DOMAIN-SUFFIX,copilot.cloud.microsoft,PROXY
+DOMAIN-SUFFIX,copilotstudio.microsoft.com,PROXY
+DOMAIN-SUFFIX,cloud.microsoft,PROXY
+# Microsoft 账号登录（Copilot / Azure / M365 登录用；国内通常可直连，但走代理更稳）
+DOMAIN-SUFFIX,login.microsoftonline.com,PROXY
+DOMAIN-SUFFIX,login.microsoft.com,PROXY
+DOMAIN-SUFFIX,login.live.com,PROXY
+DOMAIN-SUFFIX,account.live.com,PROXY
+DOMAIN-SUFFIX,default.exp-tas.com,PROXY
+DOMAIN-SUFFIX,bing.com,PROXY
+DOMAIN-SUFFIX,bing.net,PROXY
+DOMAIN-SUFFIX,bingapis.com,PROXY
+DOMAIN-SUFFIX,openai.azure.com,PROXY
+DOMAIN-SUFFIX,cognitiveservices.azure.com,PROXY
+DOMAIN-SUFFIX,services.ai.azure.com,PROXY
+DOMAIN-SUFFIX,inference.ai.azure.com,PROXY
+DOMAIN-SUFFIX,ai.azure.com,PROXY
+DOMAIN-SUFFIX,api.cognitive.microsoft.com,PROXY
+# GitHub Copilot
+DOMAIN-SUFFIX,copilot.github.com,PROXY
+DOMAIN-SUFFIX,githubcopilot.com,PROXY
+DOMAIN-SUFFIX,copilot-proxy.githubusercontent.com,PROXY
+
+# ============================================================
+# 八、Meta AI / Llama
+# ============================================================
+DOMAIN-SUFFIX,meta.ai,PROXY
+DOMAIN-SUFFIX,ai.meta.com,PROXY
+DOMAIN-SUFFIX,imagine.meta.com,PROXY
+DOMAIN-SUFFIX,llama.com,PROXY
+
+# ============================================================
+# 九、Hugging Face / 开源模型与 Demo
+# ============================================================
+DOMAIN-SUFFIX,huggingface.co,PROXY
+DOMAIN-SUFFIX,hf.co,PROXY
+DOMAIN-SUFFIX,hf.space,PROXY
+DOMAIN-SUFFIX,gradio.app,PROXY
+DOMAIN-SUFFIX,gradio.live,PROXY
+
+# ============================================================
+# 十、AI 推理 API / 聚合平台
+# ============================================================
+DOMAIN-SUFFIX,mistral.ai,PROXY
+DOMAIN-SUFFIX,cohere.com,PROXY
+DOMAIN-SUFFIX,cohere.ai,PROXY
+DOMAIN-SUFFIX,groq.com,PROXY
+DOMAIN-SUFFIX,together.ai,PROXY
+DOMAIN-SUFFIX,together.xyz,PROXY
+DOMAIN-SUFFIX,fireworks.ai,PROXY
+DOMAIN-SUFFIX,replicate.com,PROXY
+DOMAIN-SUFFIX,replicate.delivery,PROXY
+DOMAIN-SUFFIX,deepinfra.com,PROXY
+DOMAIN-SUFFIX,cerebras.ai,PROXY
+DOMAIN-SUFFIX,sambanova.ai,PROXY
+DOMAIN-SUFFIX,hyperbolic.xyz,PROXY
+DOMAIN-SUFFIX,novita.ai,PROXY
+DOMAIN-SUFFIX,openrouter.ai,PROXY
+DOMAIN-SUFFIX,chutes.ai,PROXY
+DOMAIN-SUFFIX,fal.ai,PROXY
+DOMAIN-SUFFIX,fal.run,PROXY
+DOMAIN-SUFFIX,fal.media,PROXY
+DOMAIN-SUFFIX,minimax.io,PROXY
+
+# ============================================================
+# 十一、AI 图像生成 / 设计
+# ============================================================
+DOMAIN-SUFFIX,midjourney.com,PROXY
+# Discord（Midjourney 传统 Discord 入口及社区；不用 Discord 可删除）
+DOMAIN-SUFFIX,discord.com,PROXY
+DOMAIN-SUFFIX,discord.gg,PROXY
+DOMAIN-SUFFIX,discordapp.com,PROXY
+DOMAIN-SUFFIX,discordapp.net,PROXY
+DOMAIN-SUFFIX,discord.media,PROXY
+DOMAIN-SUFFIX,discordcdn.com,PROXY
+DOMAIN-SUFFIX,ideogram.ai,PROXY
+DOMAIN-SUFFIX,leonardo.ai,PROXY
+DOMAIN-SUFFIX,krea.ai,PROXY
+DOMAIN-SUFFIX,recraft.ai,PROXY
+DOMAIN-SUFFIX,blackforestlabs.ai,PROXY
+DOMAIN-SUFFIX,bfl.ai,PROXY
+DOMAIN-SUFFIX,bfl.ml,PROXY
+DOMAIN-SUFFIX,stability.ai,PROXY
+DOMAIN-SUFFIX,dreamstudio.ai,PROXY
+DOMAIN-SUFFIX,firefly.adobe.com,PROXY
+DOMAIN-SUFFIX,clipdrop.co,PROXY
+DOMAIN-SUFFIX,remove.bg,PROXY
+DOMAIN-SUFFIX,photoroom.com,PROXY
+DOMAIN-SUFFIX,nightcafe.studio,PROXY
+DOMAIN-SUFFIX,civitai.com,PROXY
+DOMAIN-SUFFIX,civitai.info,PROXY
+DOMAIN-SUFFIX,openart.ai,PROXY
+DOMAIN-SUFFIX,getimg.ai,PROXY
+DOMAIN-SUFFIX,seaart.ai,PROXY
+DOMAIN-SUFFIX,tensor.art,PROXY
+DOMAIN-SUFFIX,playground.com,PROXY
+DOMAIN-SUFFIX,lovart.ai,PROXY
+
+# ============================================================
+# 十二、AI 视频 / 数字人 / 视频编辑
+# ============================================================
+DOMAIN-SUFFIX,runwayml.com,PROXY
+DOMAIN-SUFFIX,lumalabs.ai,PROXY
+DOMAIN-SUFFIX,pika.art,PROXY
+DOMAIN-SUFFIX,hedra.com,PROXY
+DOMAIN-SUFFIX,heygen.com,PROXY
+DOMAIN-SUFFIX,synthesia.io,PROXY
+DOMAIN-SUFFIX,d-id.com,PROXY
+DOMAIN-SUFFIX,tavus.io,PROXY
+DOMAIN-SUFFIX,descript.com,PROXY
+DOMAIN-SUFFIX,opus.pro,PROXY
+DOMAIN-SUFFIX,veed.io,PROXY
+DOMAIN-SUFFIX,captions.ai,PROXY
+DOMAIN-SUFFIX,klingai.com,PROXY
+DOMAIN-SUFFIX,hailuoai.video,PROXY
+
+# ============================================================
+# 十三、AI 语音 / 音乐 / TTS / STT
+# ============================================================
+DOMAIN-SUFFIX,elevenlabs.io,PROXY
+DOMAIN-SUFFIX,play.ht,PROXY
+DOMAIN-SUFFIX,speechify.com,PROXY
+DOMAIN-SUFFIX,murf.ai,PROXY
+DOMAIN-SUFFIX,cartesia.ai,PROXY
+DOMAIN-SUFFIX,deepgram.com,PROXY
+DOMAIN-SUFFIX,assemblyai.com,PROXY
+DOMAIN-SUFFIX,resemble.ai,PROXY
+DOMAIN-SUFFIX,fish.audio,PROXY
+DOMAIN-SUFFIX,hume.ai,PROXY
+DOMAIN-SUFFIX,suno.com,PROXY
+DOMAIN-SUFFIX,suno.ai,PROXY
+DOMAIN-SUFFIX,udio.com,PROXY
+DOMAIN-SUFFIX,lalal.ai,PROXY
+DOMAIN-SUFFIX,krisp.ai,PROXY
+
+# ============================================================
+# 十四、AI 对话 / 陪伴 / 学术研究
+# ============================================================
+DOMAIN-SUFFIX,poe.com,PROXY
+DOMAIN-SUFFIX,poecdn.net,PROXY
+DOMAIN-SUFFIX,quora.com,PROXY
+DOMAIN-SUFFIX,quoracdn.net,PROXY
+DOMAIN-SUFFIX,character.ai,PROXY
+DOMAIN-SUFFIX,c.ai,PROXY
+DOMAIN-SUFFIX,janitorai.com,PROXY
+DOMAIN-SUFFIX,chub.ai,PROXY
+DOMAIN-SUFFIX,novelai.net,PROXY
+DOMAIN-SUFFIX,spicychat.ai,PROXY
+DOMAIN-SUFFIX,sakura.fm,PROXY
+DOMAIN-SUFFIX,talkie-ai.com,PROXY
+DOMAIN-SUFFIX,replika.com,PROXY
+DOMAIN-SUFFIX,replika.ai,PROXY
+DOMAIN-SUFFIX,venice.ai,PROXY
+DOMAIN-SUFFIX,genspark.ai,PROXY
+# AI 搜索 / 研究工具
+DOMAIN-SUFFIX,you.com,PROXY
+DOMAIN-SUFFIX,phind.com,PROXY
+DOMAIN-SUFFIX,kagi.com,PROXY
+DOMAIN-SUFFIX,exa.ai,PROXY
+DOMAIN-SUFFIX,tavily.com,PROXY
+DOMAIN-SUFFIX,consensus.app,PROXY
+DOMAIN-SUFFIX,elicit.com,PROXY
+DOMAIN-SUFFIX,scite.ai,PROXY
+DOMAIN-SUFFIX,scispace.com,PROXY
+DOMAIN-SUFFIX,typeset.io,PROXY
+DOMAIN-SUFFIX,semanticscholar.org,PROXY
+DOMAIN-SUFFIX,connectedpapers.com,PROXY
+DOMAIN-SUFFIX,researchrabbit.ai,PROXY
+
+# ============================================================
+# 十五、AI 翻译 / 写作 / 办公 / 会议 / 笔记
+# ============================================================
+DOMAIN-SUFFIX,deepl.com,PROXY
+DOMAIN-SUFFIX,grammarly.com,PROXY
+DOMAIN-SUFFIX,grammarly.io,PROXY
+DOMAIN-SUFFIX,quillbot.com,PROXY
+DOMAIN-SUFFIX,jasper.ai,PROXY
+DOMAIN-SUFFIX,copy.ai,PROXY
+DOMAIN-SUFFIX,writesonic.com,PROXY
+DOMAIN-SUFFIX,sudowrite.com,PROXY
+DOMAIN-SUFFIX,notion.so,PROXY
+DOMAIN-SUFFIX,notion.com,PROXY
+DOMAIN-SUFFIX,notion.site,PROXY
+DOMAIN-SUFFIX,gamma.app,PROXY
+DOMAIN-SUFFIX,tome.app,PROXY
+DOMAIN-SUFFIX,beautiful.ai,PROXY
+DOMAIN-SUFFIX,otter.ai,PROXY
+DOMAIN-SUFFIX,fireflies.ai,PROXY
+DOMAIN-SUFFIX,fathom.video,PROXY
+DOMAIN-SUFFIX,tldv.io,PROXY
+DOMAIN-SUFFIX,granola.ai,PROXY
+
+# ============================================================
+# 十六、AI 编程 / IDE / Agent / 代码平台
+# ============================================================
+DOMAIN-SUFFIX,cursor.com,PROXY
+DOMAIN-SUFFIX,cursor.sh,PROXY
+DOMAIN-SUFFIX,cursor-cdn.com,PROXY
+DOMAIN-SUFFIX,cursorapi.com,PROXY
+DOMAIN-SUFFIX,windsurf.com,PROXY
+DOMAIN-SUFFIX,codeium.com,PROXY
+DOMAIN-SUFFIX,codeiumdata.com,PROXY
+DOMAIN-SUFFIX,github.com,PROXY
+DOMAIN-SUFFIX,githubusercontent.com,PROXY
+DOMAIN-SUFFIX,githubassets.com,PROXY
+DOMAIN-SUFFIX,github.dev,PROXY
+DOMAIN-SUFFIX,ghcr.io,PROXY
+DOMAIN-SUFFIX,devin.ai,PROXY
+DOMAIN-SUFFIX,cognition.ai,PROXY
+DOMAIN-SUFFIX,replit.com,PROXY
+DOMAIN-SUFFIX,replit.dev,PROXY
+DOMAIN-SUFFIX,replit.app,PROXY
+DOMAIN-SUFFIX,bolt.new,PROXY
+DOMAIN-SUFFIX,stackblitz.com,PROXY
+DOMAIN-SUFFIX,lovable.dev,PROXY
+DOMAIN-SUFFIX,lovable.app,PROXY
+DOMAIN-SUFFIX,v0.dev,PROXY
+DOMAIN-SUFFIX,v0.app,PROXY
+DOMAIN-SUFFIX,vercel.com,PROXY
+DOMAIN-SUFFIX,vercel.ai,PROXY
+DOMAIN-SUFFIX,ai-sdk.dev,PROXY
+DOMAIN-SUFFIX,sourcegraph.com,PROXY
+DOMAIN-SUFFIX,tabnine.com,PROXY
+DOMAIN-SUFFIX,continue.dev,PROXY
+DOMAIN-SUFFIX,zed.dev,PROXY
+DOMAIN-SUFFIX,qodo.ai,PROXY
+DOMAIN-SUFFIX,codium.ai,PROXY
+DOMAIN-SUFFIX,augmentcode.com,PROXY
+DOMAIN-SUFFIX,coderabbit.ai,PROXY
+DOMAIN-SUFFIX,supermaven.com,PROXY
+DOMAIN-SUFFIX,warp.dev,PROXY
+DOMAIN-SUFFIX,raycast.com,PROXY
+DOMAIN-SUFFIX,trae.ai,PROXY
+DOMAIN-SUFFIX,blackbox.ai,PROXY
+DOMAIN-SUFFIX,manus.im,PROXY
+
+# ============================================================
+# 十七、AI 开发者生态 / 向量数据库 / GPU 云 / 本地模型
+# ============================================================
+DOMAIN-SUFFIX,langchain.com,PROXY
+DOMAIN-SUFFIX,llamaindex.ai,PROXY
+DOMAIN-SUFFIX,pinecone.io,PROXY
+DOMAIN-SUFFIX,weaviate.io,PROXY
+DOMAIN-SUFFIX,weaviate.cloud,PROXY
+DOMAIN-SUFFIX,qdrant.tech,PROXY
+DOMAIN-SUFFIX,qdrant.io,PROXY
+DOMAIN-SUFFIX,trychroma.com,PROXY
+DOMAIN-SUFFIX,zilliz.com,PROXY
+DOMAIN-SUFFIX,wandb.ai,PROXY
+DOMAIN-SUFFIX,wandb.com,PROXY
+DOMAIN-SUFFIX,langfuse.com,PROXY
+DOMAIN-SUFFIX,portkey.ai,PROXY
+DOMAIN-SUFFIX,helicone.ai,PROXY
+DOMAIN-SUFFIX,modal.com,PROXY
+DOMAIN-SUFFIX,runpod.io,PROXY
+DOMAIN-SUFFIX,lambdalabs.com,PROXY
+DOMAIN-SUFFIX,vast.ai,PROXY
+DOMAIN-SUFFIX,paperspace.com,PROXY
+DOMAIN-SUFFIX,lightning.ai,PROXY
+DOMAIN-SUFFIX,ollama.com,PROXY
+DOMAIN-SUFFIX,ollama.ai,PROXY
+DOMAIN-SUFFIX,lmstudio.ai,PROXY
+DOMAIN-SUFFIX,jan.ai,PROXY
+# NVIDIA NIM / NGC
+DOMAIN-SUFFIX,integrate.api.nvidia.com,PROXY
+DOMAIN-SUFFIX,build.nvidia.com,PROXY
+DOMAIN-SUFFIX,api.nvcf.nvidia.com,PROXY
+DOMAIN-SUFFIX,catalog.ngc.nvidia.com,PROXY
+DOMAIN-SUFFIX,ngc.nvidia.com,PROXY
+
+# ============================================================
+# 十八、AI 登录 / 人机验证辅助
+# ============================================================
+# Cloudflare Turnstile 验证（OpenAI / Claude / Perplexity 等登录常见）
+# 如不希望代理通用 Cloudflare 验证域名，可删除这一条
+DOMAIN-SUFFIX,challenges.cloudflare.com,PROXY
+
+# ============================================================
+# 十九、Google 自有 IPv4 / IPv6 网段（放在所有域名规则之后）
+# ============================================================
+# IPv4（均为 Google 自有核心段；no-resolve 不触发 DNS 解析）
+IP-CIDR,8.8.8.0/24,PROXY,no-resolve
+IP-CIDR,8.8.4.0/24,PROXY,no-resolve
+IP-CIDR,64.233.160.0/19,PROXY,no-resolve
+IP-CIDR,66.102.0.0/20,PROXY,no-resolve
+IP-CIDR,66.249.64.0/19,PROXY,no-resolve
+IP-CIDR,72.14.192.0/18,PROXY,no-resolve
+IP-CIDR,74.125.0.0/16,PROXY,no-resolve
+IP-CIDR,108.177.0.0/17,PROXY,no-resolve
+IP-CIDR,142.250.0.0/15,PROXY,no-resolve
+IP-CIDR,172.217.0.0/16,PROXY,no-resolve
+IP-CIDR,172.253.0.0/16,PROXY,no-resolve
+IP-CIDR,173.194.0.0/16,PROXY,no-resolve
+IP-CIDR,192.178.0.0/15,PROXY,no-resolve
+IP-CIDR,209.85.128.0/17,PROXY,no-resolve
+IP-CIDR,216.58.192.0/19,PROXY,no-resolve
+IP-CIDR,216.239.32.0/19,PROXY,no-resolve
+
+# IPv6（Loon 使用 IP-CIDR6；若你的旧版 Loon 不支持可注释掉本段）
+IP-CIDR6,2001:4860::/32,PROXY,no-resolve
+IP-CIDR6,2404:6800::/32,PROXY,no-resolve
+IP-CIDR6,2607:f8b0::/32,PROXY,no-resolve
+IP-CIDR6,2800:3f0::/32,PROXY,no-resolve
+IP-CIDR6,2a00:1450::/32,PROXY,no-resolve
+IP-CIDR6,2c0f:fb50::/32,PROXY,no-resolve
+
+# Google Cloud (GCP) 可选网段：覆盖 Vertex AI 及部分未列举 GCP 服务。
+# 注意：可能把托管在 GCP 上的第三方流量也送进代理，确认无影响后取消注释即可。
+#IP-CIDR,34.64.0.0/10,PROXY,no-resolve
+#IP-CIDR,35.184.0.0/13,PROXY,no-resolve
+#IP-CIDR,35.192.0.0/12,PROXY,no-resolve
+#IP-CIDR,35.208.0.0/13,PROXY,no-resolve
+#IP-CIDR,35.224.0.0/12,PROXY,no-resolve
+#IP-CIDR,35.240.0.0/13,PROXY,no-resolve
+#IP-CIDR,130.211.0.0/22,PROXY,no-resolve
+
+# ============================================================
+# 二十、国内 AI 直连建议（可选）
+# 说明：国内 AI 走国内直连通常速度最快且可避免风控。若你的 FINAL 是直连（规则模式），
+#       无需取消注释；若你使用“全局代理 + 分流”，建议取消以下注释，避免国内 AI 绕路。
+# ============================================================
+#DOMAIN-SUFFIX,deepseek.com,DIRECT
+#DOMAIN-SUFFIX,moonshot.cn,DIRECT
+#DOMAIN-SUFFIX,kimi.com,DIRECT
+#DOMAIN-SUFFIX,doubao.com,DIRECT
+#DOMAIN-SUFFIX,tongyi.aliyun.com,DIRECT
+#DOMAIN-SUFFIX,dashscope.aliyuncs.com,DIRECT
+#DOMAIN-SUFFIX,yiyan.baidu.com,DIRECT
+#DOMAIN-SUFFIX,qianfan.baidubce.com,DIRECT
+#DOMAIN-SUFFIX,yuanbao.tencent.com,DIRECT
+#DOMAIN-SUFFIX,hunyuan.tencent.com,DIRECT
+#DOMAIN-SUFFIX,chatglm.cn,DIRECT
+#DOMAIN-SUFFIX,bigmodel.cn,DIRECT
+#DOMAIN-SUFFIX,z.ai,DIRECT
+#DOMAIN-SUFFIX,chat.z.ai,DIRECT
+#DOMAIN-SUFFIX,minimaxi.com,DIRECT
+#DOMAIN-SUFFIX,minimax.chat,DIRECT
+#DOMAIN-SUFFIX,stepfun.com,DIRECT
+#DOMAIN-SUFFIX,baichuan-ai.com,DIRECT
+#DOMAIN-SUFFIX,01.ai,DIRECT
+#DOMAIN-SUFFIX,platform.lingyiwanwu.com,DIRECT
+#DOMAIN-SUFFIX,xfyun.cn,DIRECT
+#DOMAIN-SUFFIX,siliconflow.cn,DIRECT
+#DOMAIN-SUFFIX,modelscope.cn,DIRECT
+#DOMAIN-SUFFIX,hf-mirror.com,DIRECT
+
+# 规则结束（请勿在本插件中加入 FINAL；主配置中请保持你自己的 FINAL 位于所有规则之后）
